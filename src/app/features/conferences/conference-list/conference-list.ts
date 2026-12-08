@@ -1,26 +1,22 @@
-
 import { Component, signal } from '@angular/core';
-import { Conference } from '../../models/conference';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Conference } from '../../../models/conference';
+import { Card } from '../../../core/card/card';
+import { Favorite } from '../../../core/favorite/favorite';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, Card, Favorite],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
   x = signal(1);
 
-  constructor() {
-    this.x.set(2);
-    console.log(this.x());
-  }
+  searchitem: string = '';
 
-  searchitem: string = "";
-
-  title: string = "Liste des conférences";
+  title: string = 'Liste des conférences';
 
   favoriteListe = signal<Conference[]>([]);
 
@@ -72,20 +68,33 @@ export class ConferenceList {
       nbPlaces: 0,
       category: 'Business',
       nbLikes: 0,
-    }
+    },
   ]);
 
+  constructor() {
+    this.x.set(2);
+    console.log(this.x());
+  }
+
   addToFavorite(conf: Conference) {
-    if (this.favoriteListe().includes(conf)) {
-      return alert('la conference existe déjà dans la liste');
+    if (this.favoriteListe().some((c) => c.id === conf.id)) {
+      alert('Cette conférence est déjà dans votre liste de favoris.');
     } else {
-      this.favoriteListe.update(list => [...list, conf]);
+      this.favoriteListe.update((list) => [...list, conf]);
     }
   }
 
+  liker(idconf: number) {
+    this.confList.update((confs) =>
+      confs.map((conf) =>
+        conf.id === idconf ? { ...conf, nbLikes: conf.nbLikes + 1 } : conf
+      )
+    );
+  }
+
   search() {
-    return this.confList().filter(conf =>
-      conf.titre.toLocaleLowerCase().includes(this.searchitem.toLocaleLowerCase())
+    return this.confList().filter((conf) =>
+      conf.titre.toLowerCase().includes(this.searchitem.toLowerCase())
     );
   }
 }
