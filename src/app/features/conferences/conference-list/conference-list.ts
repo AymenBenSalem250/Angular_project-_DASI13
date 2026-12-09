@@ -1,9 +1,11 @@
-import { Component, signal } from '@angular/core';
+
+import { Component, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../../../models/conference';
 import { Card } from '../../../core/card/card';
 import { Favorite } from '../../../core/favorite/favorite';
+import { ConfService } from '../../../services/conf-service';
 
 @Component({
   selector: 'app-conference-list',
@@ -12,6 +14,7 @@ import { Favorite } from '../../../core/favorite/favorite';
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
+
   x = signal(1);
 
   searchitem: string = '';
@@ -20,56 +23,11 @@ export class ConferenceList {
 
   favoriteListe = signal<Conference[]>([]);
 
-  confList = signal<Conference[]>([
-    {
-      id: 1,
-      titre: 'Angular Workshop',
-      description: 'Découvrez les nouveautés d Angular et développez vos compétences.',
-      date: new Date('2026-10-15'),
-      lieu: 'Tunis',
-      prix: 50,
-      imageUrl: 'images/conf.jpg',
-      nbPlaces: 30,
-      category: 'Technologie',
-      nbLikes: 0,
-    },
-    {
-      id: 2,
-      titre: 'Music Festival 2026',
-      description: 'Un festival musical avec plusieurs artistes et groupes.',
-      date: new Date('2026-10-22'),
-      lieu: 'Sousse',
-      prix: 80,
-      imageUrl: 'images/conf.jpg',
-      nbPlaces: 500,
-      category: 'Musique',
-      nbLikes: 12,
-    },
-    {
-      id: 3,
-      titre: 'AI & Innovation Conference',
-      description: 'Une conférence consacrée à l’intelligence artificielle et à l’innovation.',
-      date: new Date('2026-11-18'),
-      lieu: 'Hammamet',
-      prix: 100,
-      imageUrl: 'images/conf.jpg',
-      nbPlaces: 0,
-      category: 'Technologie',
-      nbLikes: 0,
-    },
-    {
-      id: 4,
-      titre: 'Startup Meetup',
-      description: 'Une rencontre entre entrepreneurs, étudiants et professionnels.',
-      date: new Date('2026-11-05'),
-      lieu: 'Tunis',
-      prix: 30,
-      imageUrl: 'images/conf.jpg',
-      nbPlaces: 0,
-      category: 'Business',
-      nbLikes: 0,
-    },
-  ]);
+  // Injection du service
+  confService = inject(ConfService);
+
+  // Récupération des conférences depuis le service
+  confList = this.confService.confList;
 
   constructor() {
     this.x.set(2);
@@ -85,9 +43,11 @@ export class ConferenceList {
   }
 
   liker(idconf: number) {
-    this.confList.update((confs) =>
+    this.confService.confList.update((confs) =>
       confs.map((conf) =>
-        conf.id === idconf ? { ...conf, nbLikes: conf.nbLikes + 1 } : conf
+        conf.id === idconf
+          ? { ...conf, nbLikes: conf.nbLikes + 1 }
+          : conf
       )
     );
   }

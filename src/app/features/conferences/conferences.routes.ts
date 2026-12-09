@@ -3,4 +3,9 @@ import { ConferenceList } from './conference-list/conference-list';
 
 export const routes: Routes = [
   { path: '', component: ConferenceList },
+  {
+    path: 'detail/:id',
+    loadComponent: () =>
+      import('./conference-detail/conference-detail').then(m => m.ConferenceDetail)
+  }
 ];

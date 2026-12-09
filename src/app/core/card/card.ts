@@ -1,10 +1,12 @@
+
 import { Component, input, output } from '@angular/core';
-import { DatePipe, UpperCasePipe } from '@angular/common';
 import { Conference } from '../../models/conference';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-card',
-  imports: [UpperCasePipe, DatePipe],
+  imports: [CommonModule, RouterLink],
   templateUrl: './card.html',
   styleUrl: './card.css',
 })

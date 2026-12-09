@@ -11,3 +11,4 @@ import { Conference } from '../../models/conference';
 export class Favorite {
   favconf = input.required<Conference>();
 }
+

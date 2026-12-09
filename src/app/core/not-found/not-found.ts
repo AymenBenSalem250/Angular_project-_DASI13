@@ -8,3 +8,4 @@ import { CommonModule } from '@angular/common';
   styleUrl: './not-found.css',
 })
 export class NotFound {}
+

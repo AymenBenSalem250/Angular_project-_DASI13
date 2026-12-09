@@ -19,3 +19,4 @@ describe('NotFound', () => {
     expect(component).toBeTruthy();
   });
 });
+
