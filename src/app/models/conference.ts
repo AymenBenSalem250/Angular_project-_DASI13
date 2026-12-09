@@ -1,30 +1,23 @@
 ///model
 
 export class Conference {
+  id!: number;
 
+  titre!: string;
 
+  description!: string;
 
- id!: number;
+  date!: Date;
 
- titre!: string;
+  lieu!: string;
 
- description!: string;
+  prix!: number;
 
- date!: Date;
+  imageUrl!: string;
 
- lieu!: String;
+  nbPlaces!: number;
 
- prix!: number;
+  category!: string;
 
- imageUrl!: string;
-
- nbPlaces!: number;
-
- category!: string;
-
- nbLikes!: number;
-
-
-
+  nbLikes!: number;
 }
-

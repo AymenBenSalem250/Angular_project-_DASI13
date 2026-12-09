@@ -1,11 +1,10 @@
-
-import { Component, signal, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../../../models/conference';
 import { Card } from '../../../core/card/card';
 import { Favorite } from '../../../core/favorite/favorite';
-import { ConfService } from '../../../services/conf-service';
+import { ConfServices } from '../../../services/conf-services';
 
 @Component({
   selector: 'app-conference-list',
@@ -13,8 +12,7 @@ import { ConfService } from '../../../services/conf-service';
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
-export class ConferenceList {
-
+export class ConferenceList implements OnInit {
   x = signal(1);
 
   searchitem: string = '';
@@ -23,18 +21,23 @@ export class ConferenceList {
 
   favoriteListe = signal<Conference[]>([]);
 
-  // Injection du service
-  confService = inject(ConfService);
+  confList = signal<Conference[]>([]);
 
-  // Récupération des conférences depuis le service
-  confList = this.confService.confList;
+  private confService = inject(ConfServices);
 
   constructor() {
     this.x.set(2);
     console.log(this.x());
   }
 
-  addToFavorite(conf: Conference) {
+  ngOnInit(): void {
+    this.confService.getList().subscribe({
+      next: (data) => this.confList.set(data),
+      error: (err) => console.error('Erreur lors du chargement des conférences', err),
+    });
+  }
+
+  addToFavorite(conf: Conference): void {
     if (this.favoriteListe().some((c) => c.id === conf.id)) {
       alert('Cette conférence est déjà dans votre liste de favoris.');
     } else {
@@ -42,17 +45,17 @@ export class ConferenceList {
     }
   }
 
-  liker(idconf: number) {
-    this.confService.confList.update((confs) =>
+  liker(idconf: number): void {
+    this.confList.update((confs) =>
       confs.map((conf) =>
         conf.id === idconf
-          ? { ...conf, nbLikes: conf.nbLikes + 1 }
+          ? { ...conf, nbLikes: Number(conf.nbLikes) + 1 }
           : conf
       )
     );
   }
 
-  search() {
+  search(): Conference[] {
     return this.confList().filter((conf) =>
       conf.titre.toLowerCase().includes(this.searchitem.toLowerCase())
     );

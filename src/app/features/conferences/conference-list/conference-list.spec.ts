@@ -1,20 +1,73 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { Conference } from '../../../models/conference';
 import { ConferenceList } from './conference-list';
 
 describe('ConferenceList', () => {
   let component: ConferenceList;
   let fixture: ComponentFixture<ConferenceList>;
+  let httpMock: HttpTestingController;
+
+  const mockConferences: Conference[] = [
+    {
+      id: 1,
+      titre: 'Angular Workshop',
+      description: 'Description 1',
+      date: new Date('2026-10-15'),
+      lieu: 'Tunis',
+      prix: 50,
+      imageUrl: 'images/conf.jpg',
+      nbPlaces: 30,
+      category: 'Technologie',
+      nbLikes: 0,
+    },
+    {
+      id: 2,
+      titre: 'Music Festival 2026',
+      description: 'Description 2',
+      date: new Date('2026-10-22'),
+      lieu: 'Sousse',
+      prix: 80,
+      imageUrl: 'images/conf.jpg',
+      nbPlaces: 500,
+      category: 'Musique',
+      nbLikes: 12,
+    },
+    {
+      id: 3,
+      titre: 'AI & Innovation Conference',
+      description: 'Description 3',
+      date: new Date('2026-11-18'),
+      lieu: 'Hammamet',
+      prix: 100,
+      imageUrl: 'images/conf.jpg',
+      nbPlaces: 0,
+      category: 'Technologie',
+      nbLikes: 0,
+    },
+  ];
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ConferenceList],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
+    httpMock = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(ConferenceList);
     component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    const req = httpMock.expectOne('http://localhost:3000/conferences');
+    expect(req.request.method).toBe('GET');
+    req.flush(mockConferences);
     await fixture.whenStable();
+  });
+
+  afterEach(() => {
+    httpMock.verify();
   });
 
   it('should create', () => {

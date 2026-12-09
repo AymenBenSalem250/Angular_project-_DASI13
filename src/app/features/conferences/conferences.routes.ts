@@ -1,11 +1,14 @@
 import { Routes } from '@angular/router';
-import { ConferenceList } from './conference-list/conference-list';
 
 export const routes: Routes = [
-  { path: '', component: ConferenceList },
   {
-    path: 'detail/:id',
+    path: '',
     loadComponent: () =>
-      import('./conference-detail/conference-detail').then(m => m.ConferenceDetail)
-  }
+      import('./conference-list/conference-list').then((m) => m.ConferenceList),
+  },
+  {
+    path: ':id',
+    loadComponent: () =>
+      import('./conf-details/conf-details').then((m) => m.ConfDetails),
+  },
 ];
