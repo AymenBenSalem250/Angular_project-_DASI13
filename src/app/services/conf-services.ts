@@ -16,5 +16,6 @@ export class ConfServices {
 
   getById(id: number): Observable<Conference> {
     return this.http.get<Conference>(`${this.url}/${id}`);
+    //return this.http.get<Conference>(`this.url+ "/" +id`)
   }
 }

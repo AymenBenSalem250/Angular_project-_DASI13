@@ -14,7 +14,7 @@
 
    "prix": 200,
 
-   "imageUrl": "images/event.png",
+   "imageUrl": "images/conf.jpg",
 
    "nbPlaces": 10,
 
@@ -26,7 +26,9 @@
 
   }
 
- ]
+ ],
+ "Users" : []
+  
 
 }
 

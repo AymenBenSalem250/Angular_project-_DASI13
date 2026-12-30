@@ -28,6 +28,7 @@ export class ConferenceList implements OnInit {
   constructor() {
     this.x.set(2);
     console.log(this.x());
+    this.confService.getList().subscribe(data=>this.confList.set(data))
   }
 
   ngOnInit(): void {
