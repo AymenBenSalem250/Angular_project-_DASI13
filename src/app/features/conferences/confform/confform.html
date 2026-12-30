@@ -1,0 +1,49 @@
+<div class="container">
+  <h2>Ajouter une conférence</h2>
+
+  <form [formGroup]="confForm" (ngSubmit)="afficher()">
+    <div class="mb-3">
+      <label class="form-label">Titre</label>
+      <input type="text" class="form-control" formControlName="titre">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <input type="text" class="form-control" formControlName="description">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Category</label>
+      <input type="text" class="form-control" formControlName="category">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-control" formControlName="date">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Nombre de places</label>
+      <input type="number" class="form-control" formControlName="nbPlaces">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Lieu</label>
+      <input type="text" class="form-control" formControlName="lieu">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Prix</label>
+      <input type="number" class="form-control" formControlName="prix">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Image URL</label>
+      <input type="text" class="form-control" formControlName="imageUrl">
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      Ajouter
+    </button>
+  </form>
+</div>

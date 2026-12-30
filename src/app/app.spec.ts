@@ -48,6 +48,11 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('app-conference-list')).toBeTruthy();
 
+    await router.navigateByUrl('/conferences/add');
+    await fixture.whenStable();
+    expect(router.url).toBe('/conferences/add');
+    expect(compiled.querySelector('app-confform')).toBeTruthy();
+
     await router.navigateByUrl('/conferences/7606');
     fixture.detectChanges();
     const detailReq = httpMock.expectOne('http://localhost:3000/conferences/7606');

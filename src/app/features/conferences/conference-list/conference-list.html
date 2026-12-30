@@ -10,6 +10,10 @@
   {{ searchitem }}
 </div>
 
+<a routerLink="/conferences/add" class="btn btn-primary mb-3">
+  Ajouter une conférence
+</a>
+
 <div class="container" style="display: flex; flex-wrap: wrap; gap: 1rem;">
   @for (conf of search(); track conf.id) {
     @if (conf.nbPlaces > 0) {

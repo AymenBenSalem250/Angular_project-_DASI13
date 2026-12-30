@@ -5,10 +5,11 @@ import { Conference } from '../../../models/conference';
 import { Card } from '../../../core/card/card';
 import { Favorite } from '../../../core/favorite/favorite';
 import { ConfServices } from '../../../services/conf-services';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [CommonModule, FormsModule, Card, Favorite],
+  imports: [CommonModule, FormsModule, Card, Favorite, RouterLink],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
@@ -28,7 +29,6 @@ export class ConferenceList implements OnInit {
   constructor() {
     this.x.set(2);
     console.log(this.x());
-    this.confService.getList().subscribe(data=>this.confList.set(data))
   }
 
   ngOnInit(): void {
